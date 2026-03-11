@@ -1,0 +1,32 @@
+<div class= "container">
+  <%= link_to "一覧に戻る", schedules_path, class: "btn" %>
+
+  <div class= "title-row">
+    <h3><%= @schedule.title %></h3>
+    <div class="edit-btn">
+      <%= link_to "編集", edit_schedule_path(@schedule), class: "btn" %>
+    </div>
+  </div>
+
+  <table>
+    <tr>
+      <th>開始日</th>
+      <td><%= @schedule.start_date %></td>
+    </tr>
+
+    <tr>
+      <th>終了日</th>
+      <td><%= @schedule.end_date %></td>
+    </tr>
+
+    <tr>
+      <th>終日</th>
+      <td><%= "◯" if @schedule.all_day %></td>
+    </tr>
+
+    <tr>
+      <th>スケジュールメモ</th>
+      <td class= "memo"><%= @schedule.memo %></td>
+    </tr>
+  </table>
+</div>
